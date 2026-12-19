@@ -1,6 +1,6 @@
 // Guarda o app no aparelho: usa a versão nova quando há internet e a guardada quando não há.
-const CACHE = 'meu-leitor-v2';
-const ARQUIVOS = ['./', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png'];
+const CACHE = 'meu-leitor-v3';
+const ARQUIVOS = ['./', 'manifest.webmanifest', 'icone-bege-192.png', 'icone-bege-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('meu-leitor-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

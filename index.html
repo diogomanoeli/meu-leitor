@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Leitor">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icone-192.png">
-<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" href="icone-bege-192.png">
+<link rel="apple-touch-icon" href="icone-bege-192.png">
 <style>
 :root{--fundo:#f5f1e6;--painel:#f5f1e6;--botao:#ebe3d2;--texto:#2a211a;--suave:#786c5f;--linha:#e3dac9;--cor:#5e3a82;--lilas:#e6dae0;--sobre:#fff;--fonte:19px}
 [data-tema=branco]{--fundo:#fff;--painel:#fff;--botao:#f1edf4;--texto:#221c26;--suave:#6c6472;--linha:#e2dce6;--lilas:#ece3f3}
@@ -25,7 +25,8 @@ button:disabled{opacity:.4;cursor:default}
 :focus-visible,.abrir:focus-within{outline:2px solid var(--cor);outline-offset:2px}
 button svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .forte{justify-content:center}
-.abrir,.forte{background:var(--cor);color:var(--sobre);border-color:var(--cor);display:inline-flex;align-items:center;font-weight:600}
+.abrir,.forte{display:inline-flex;align-items:center;font-weight:600}
+.forte{background:var(--cor);color:var(--sobre);border-color:var(--cor)}
 .abrir input{position:absolute;opacity:0;width:1px;height:1px}
 
 #estante{max-width:960px;margin:0 auto;padding:32px 20px 60px}
@@ -35,7 +36,7 @@ h1{margin:0;font-size:28px;line-height:1.2}
 #livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}
 .livro{position:relative;min-width:0}
 .livro .ler{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
-.capa{font-size:17px;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;width:100%;object-fit:cover;border-radius:12px;background:var(--cor);color:var(--sobre);padding:14px;font:600 17px/1.3 Georgia,serif;text-align:center;overflow:hidden;overflow-wrap:anywhere}
+.capa{font-size:17px;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;width:100%;object-fit:cover;border-radius:12px;background:var(--linha);color:var(--texto);padding:14px;font:600 17px/1.3 Georgia,serif;text-align:center;overflow:hidden;overflow-wrap:anywhere}
 img.capa{padding:0}
 .livro b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px;line-height:1.3}
 .livro small{color:var(--suave);display:block}
