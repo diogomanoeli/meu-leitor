@@ -3,44 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://translate.googleapis.com; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://translate.googleapis.com; manifest-src 'self'; worker-src 'self'">
 <title>Meu Leitor</title>
 <meta name="theme-color" content="#f5f1e6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Leitor">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400&family=Outfit:wght@600&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-bege-192.png">
 <link rel="apple-touch-icon" href="icone-bege-192.png">
 <style>
-:root{--fundo:#f5f1e6;--painel:#f5f1e6;--botao:#ebe3d2;--texto:#2a211a;--suave:#786c5f;--linha:#e3dac9;--cor:#5e3a82;--lilas:#e6dae0;--sobre:#fff;--fonte:19px}
-[data-tema=branco]{--fundo:#fff;--painel:#fff;--botao:#f1edf4;--texto:#221c26;--suave:#6c6472;--linha:#e2dce6;--lilas:#ece3f3}
-[data-tema=escuro]{--fundo:#1b1613;--painel:#26201c;--botao:#352d27;--texto:#e6ddd0;--suave:#a89b8c;--linha:#3d342d;--cor:#c4a3e6;--lilas:#3a2e45;--sobre:#24172f;color-scheme:dark}
+:root{--fundo:#f5f1e6;--painel:#f5f1e6;--cartao:#fffdf8;--botao:#e8e1d2;--texto:#2a211a;--suave:#766a5d;--linha:#e3dac9;--cor:#7a5230;--lilas:#ebe0cc;--sobre:#fff;--fonte:19px;--ui:Inter,system-ui,"Segoe UI",sans-serif;--titulo:Outfit,Inter,system-ui,sans-serif;--leitura:Georgia,"Iowan Old Style",serif}
+[data-tema=branco]{--fundo:#fff;--painel:#fff;--cartao:#faf8f4;--botao:#f1ede6;--texto:#231d18;--suave:#6f665d;--linha:#e6e0d7;--lilas:#f3eadb}
+[data-tema=escuro]{--fundo:#1b1613;--painel:#26201c;--cartao:#26201c;--botao:#352d27;--texto:#e6ddd0;--suave:#a89b8c;--linha:#3d342d;--cor:#d8b48c;--lilas:#40342a;--sobre:#2a1c10;color-scheme:dark}
+[data-letra=inter]{--leitura:Inter,system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 var(--ui)}
 button,select,.abrir{font:inherit;color:inherit;background:var(--botao);border:1px solid transparent;border-radius:22px;min-height:44px;padding:6px 16px;cursor:pointer}
 button:hover,.abrir:hover{border-color:var(--cor)}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible,.abrir:focus-within{outline:2px solid var(--cor);outline-offset:2px}
 button svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .forte{justify-content:center}
-.abrir,.forte{display:inline-flex;align-items:center;font-weight:600}
-.forte{background:var(--cor);color:var(--sobre);border-color:var(--cor)}
+.abrir,.forte{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.abrir,.forte{background:var(--cor);color:var(--sobre);border-color:var(--cor)}
 .abrir input{position:absolute;opacity:0;width:1px;height:1px}
 
 #estante{max-width:960px;margin:0 auto;padding:32px 20px 60px}
 #estante header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:28px}
-h1{margin:0;font-size:28px;line-height:1.2}
+h1,h2{font-family:var(--titulo)}
+h1{margin:0;font-size:30px;line-height:1.2;font-weight:600}
 #vazia{border:2px dashed var(--linha);border-radius:12px;padding:56px 20px;text-align:center;color:var(--suave)}
 #livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}
 .livro{position:relative;min-width:0}
 .livro .ler{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
-.capa{font-size:17px;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;width:100%;object-fit:cover;border-radius:12px;background:var(--linha);color:var(--texto);padding:14px;font:600 17px/1.3 Georgia,serif;text-align:center;overflow:hidden;overflow-wrap:anywhere}
+.capa{font-size:17px;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;width:100%;object-fit:cover;border-radius:12px;background:var(--linha);color:var(--texto);padding:14px;font:600 17px/1.3 var(--titulo);text-align:center;overflow:hidden;overflow-wrap:anywhere}
 img.capa{padding:0}
 .livro b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px;line-height:1.3}
 .livro small{color:var(--suave);display:block}
-.livro .apagar{min-height:32px;padding:2px 10px;font-size:13px;margin-top:8px;color:var(--suave)}
+.livro .mais{min-height:36px;padding:2px 14px;font-size:14px;margin-top:8px;color:var(--suave)}
+#estante header{margin-bottom:18px}
+.busca{position:relative;display:block}
+.busca svg{position:absolute;left:18px;top:14px;width:20px;height:20px;fill:none;stroke:var(--suave);stroke-width:2;stroke-linecap:round}
+.busca input{width:100%;min-height:48px;border:1px solid transparent;border-radius:24px;background:var(--botao);color:var(--texto);font:inherit;padding:8px 18px 8px 48px}
+.busca input::placeholder{color:var(--suave);opacity:1}
+#filtros{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:3px 20px;scrollbar-width:none}
+#filtros button{flex:none;min-height:42px;font-size:15px}
+#filtros [aria-pressed=true]{background:var(--cor);color:var(--sobre)}
+.rotulo{font:600 13px/1.4 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin:28px 4px 12px}
+.cartao{display:flex;align-items:center;gap:18px;width:100%;min-height:68px;padding:12px 18px;margin-bottom:10px;border-radius:20px;background:var(--cartao);text-align:left;box-shadow:0 2px 8px #5a40200f}
+.cartao svg{flex:none;width:26px;height:26px;color:var(--cor)}
+.cartao .nome{flex:1;min-width:0;font:600 19px/1.3 var(--titulo);overflow-wrap:anywhere}
+.cartao .nome small{display:block;font:400 14px/1.4 var(--ui);color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cartao .conta{font-weight:600;color:var(--suave)}
+#opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#opcoes button{display:inline-flex;align-items:center;gap:8px}
+#opcoes svg{width:18px;height:18px;color:var(--cor)}
+#opcoes [aria-pressed=true]{background:var(--cor);color:var(--sobre)}#opcoes [aria-pressed=true] svg{color:inherit}
+.nova{display:flex;gap:10px}.nova input{flex:1;min-width:0}.nova button{flex:none}
 
 #barra{position:sticky;top:0;z-index:3;background:var(--fundo);display:flex;gap:8px;align-items:center;padding:10px 14px}
 #barra strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;text-align:center}
@@ -57,7 +79,7 @@ dialog[open]{animation:sobe .22s ease-out}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 dialog::before{content:"";display:block;width:54px;height:5px;border-radius:3px;background:var(--linha);margin:0 auto 14px}
 .topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.topo h2{margin:0;font-size:24px;line-height:1.2}
+.topo h2{margin:0;font-weight:600;font-size:24px;line-height:1.2}
 .topo .icone{background:none}
 dialog p{margin:0 0 14px;color:var(--suave)}
 dialog label{display:grid;gap:6px;font-size:14px;color:var(--suave);margin-bottom:14px}
@@ -69,8 +91,16 @@ dialog select,dialog input{font:inherit;font-size:16px;color:var(--texto);backgr
 #sumario button{display:block;width:100%;text-align:left;background:none;border-radius:12px;padding:10px 14px}
 #sumario button:hover{background:var(--botao)}
 #sumario button[aria-current]{background:var(--lilas);color:var(--cor);font-weight:600}
-.trecho{background:var(--lilas);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-family:Georgia,serif}
-.trecho small{display:block;margin-top:6px;color:var(--suave);font-family:system-ui,sans-serif}
+#salvarMarca{display:flex;align-items:center;gap:12px;background:none;color:var(--cor);font-weight:600;padding:6px 8px}
+#salvarMarca:hover{background:var(--botao)}
+.marca{display:flex;align-items:center;gap:6px;margin-top:8px}
+.marca .vai{flex:1;min-width:0;display:flex;align-items:center;gap:16px;text-align:left;background:none;border-radius:14px;padding:8px}
+.marca .vai:hover{background:var(--botao)}
+.marca .vai svg{flex:none;color:var(--cor)}
+.marca b{display:block;font-weight:600;line-height:1.35}
+.marca .vai small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;color:var(--suave);margin-top:2px}
+.marca .icone{flex:none;background:none;color:var(--suave)}
+.marca .foi{flex:1;padding:8px;color:var(--suave)}
 
 #tempos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px;margin:8px 0}
 #tempos button{background:none;color:var(--cor);font-size:18px;min-height:56px;font-weight:500}
@@ -79,10 +109,11 @@ dialog select,dialog input{font:inherit;font-size:16px;color:var(--texto);backgr
 .campos{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
 #resta{font-size:64px;font-weight:600;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0 18px}
 
-.marcado{border-left:4px solid var(--cor);background:var(--lilas);border-radius:0 10px 10px 0;padding:8px 12px!important;scroll-margin-top:72px}
-.marcado::before{content:"Parei aqui";display:block;font:600 13px/1.4 system-ui,sans-serif;color:var(--cor);margin-bottom:4px}
-.marcando .bloco{cursor:pointer;outline:1px dashed var(--cor);outline-offset:4px;border-radius:4px}
-#texto{max-width:38em;margin:0 auto;padding:36px 20px 20px;font:var(--fonte)/1.65 Georgia,"Iowan Old Style",serif;overflow-wrap:break-word}
+/* Fitinha discreta na margem, sem mexer no texto */
+.marcado{position:relative}
+.marcado::before{content:"";position:absolute;left:-15px;top:.4em;width:9px;height:15px;background:var(--cor);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+li.marcado::before{left:-38px}
+#texto{max-width:38em;margin:0 auto;padding:36px 20px 20px;font:var(--fonte)/1.65 var(--leitura);overflow-wrap:break-word}
 #texto img{max-width:100%;height:auto;display:block;margin:1em auto}
 #texto h1,#texto h2,#texto h3{line-height:1.25;margin:1.4em 0 .7em}
 #texto h1{font-size:1.6em}#texto h2{font-size:1.4em}#texto h3{font-size:1.2em}
@@ -104,10 +135,14 @@ dialog select,dialog input{font:inherit;font-size:16px;color:var(--texto);backgr
 <main id="estante">
   <header>
     <h1>Meus livros</h1>
-    <label class="abrir">Adicionar EPUB<input type="file" id="arquivo" accept=".epub,application/epub+zip,application/octet-stream" multiple></label>
+    <label class="abrir"><span aria-hidden="true">+</span> Adicionar<input type="file" id="arquivo" aria-label="Adicionar EPUB" accept=".epub,application/epub+zip,application/octet-stream" multiple></label>
   </header>
-  <div id="vazia" hidden>Nenhum livro ainda. Clique em <b>Adicionar EPUB</b> ou arraste o arquivo para cá.</div>
-  <div id="livros"></div>
+  <div id="vazia" hidden>Nenhum livro ainda. Toque em <b>Adicionar</b> e escolha um arquivo EPUB.</div>
+  <div id="achados">
+    <label class="busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="busca" type="search" placeholder="Buscar título ou autor" aria-label="Buscar título ou autor" autocomplete="off"></label>
+    <div id="filtros" role="group" aria-label="Categorias"></div>
+    <div id="lista"></div>
+  </div>
 </main>
 
 <div id="leitor" hidden>
@@ -136,15 +171,28 @@ dialog select,dialog input{font:inherit;font-size:16px;color:var(--texto);backgr
   <label>Fundo
     <select id="tema"><option value="claro">Creme</option><option value="branco">Branco</option><option value="escuro">Escuro</option></select>
   </label>
+  <label>Letra do texto
+    <select id="letra"><option value="serifa">Com serifa</option><option value="inter">Sem serifa</option></select>
+  </label>
   <div class="letra"><button id="menor" aria-label="Diminuir letra">A−</button><button id="maior" aria-label="Aumentar letra">A+</button></div>
 </dialog>
 
 <dialog id="dMarca" aria-labelledby="hMarca">
-  <div class="topo"><h2 id="hMarca">Marcador</h2><button class="icone" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-  <p id="semMarca">Marque o parágrafo em que você parou para encontrá-lo depois.</p>
-  <div id="comMarca"><div class="trecho"><span id="trecho"></span><small id="ondeMarca"></small></div></div>
-  <div class="acoes"><button id="irMarca" class="forte">Ir para o marcador</button><button id="marcar">Marcar onde parei</button></div>
-  <button id="tirarMarca" class="link">Remover marcador</button>
+  <div class="topo"><h2 id="hMarca">Marcadores de leitura</h2><button class="icone" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <button id="salvarMarca"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Salvar marcador neste ponto</button>
+  <div id="marcas"></div>
+</dialog>
+
+<dialog id="dCategoria" aria-labelledby="hCategoria">
+  <div class="topo"><h2 id="hCategoria">Categoria</h2><button class="icone" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p id="qualLivro"></p>
+  <div id="opcoes"></div>
+  <form id="novaCategoria" class="nova"><input id="nomeCategoria" maxlength="40" placeholder="Outra categoria" aria-label="Outra categoria" autocomplete="off" required><button>Criar</button></form>
+</dialog>
+
+<dialog id="dLivro" aria-labelledby="hLivro">
+  <div class="topo"><h2 id="hLivro"></h2><button class="icone" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="acoes"><button id="mudarCategoria" class="forte">Mudar categoria</button><button id="remover">Remover livro</button></div>
 </dialog>
 
 <dialog id="dTimer" aria-labelledby="hTimer">
@@ -153,7 +201,7 @@ dialog select,dialog input{font:inherit;font-size:16px;color:var(--texto);backgr
   <form id="tOutro"><label>Quantos minutos?<input id="minutos" type="number" inputmode="numeric" min="1" max="600" required></label><div class="acoes"><button type="button" data-tempos>Cancelar</button><button class="forte">Começar</button></div></form>
   <form id="tEditar"><p>Seus cinco tempos, em minutos.</p><div class="campos"></div><div class="acoes"><button type="button" data-tempos>Cancelar</button><button class="forte">Salvar</button></div></form>
   <div id="tContando"><div id="resta" role="timer"></div><div class="acoes"><button id="pausar" class="forte">Pausar</button><button id="encerrar">Encerrar</button></div></div>
-  <div id="tFim"><p>Seu tempo de leitura terminou.</p><div class="acoes"><button id="fimMarcar" class="forte">Marcar onde parei</button><button id="mais5">Mais 5 min</button></div></div>
+  <div id="tFim"><p>Seu tempo de leitura terminou.</p><div class="acoes"><button id="fimMarcar" class="forte">Salvar marcador</button><button id="mais5">Mais 5 min</button></div></div>
 </dialog>
 
 <div id="aviso" role="status" hidden><span></span><button hidden>Tentar de novo</button></div>
@@ -275,6 +323,7 @@ async function lerEpub(buffer) {
   const capa = todos.find(i => /cover-image/.test(i.prop)) || itens.get(idCapa);
   return {zip, caps, sumario, tipos: new Map(todos.map(i => [i.arq, i.tipo])),
     titulo: tags(opf, 'title')[0]?.textContent.trim(), autor: tags(opf, 'creator')[0]?.textContent.trim() || '',
+    assunto: tags(opf, 'subject').map(x => x.textContent).join(' ').slice(0, 500),
     capa: capa && capa.tipo.startsWith('image/') ? await zip.blob(capa.arq, capa.tipo) : null};
 }
 
@@ -418,7 +467,7 @@ function andar() {
     traduzirLote(lote, aberto.id).then(() => { tentativas = 0; }).catch(() => {
       fila.unshift(...lote.filter(el => el.isConnected && !el.classList.contains('feito') && !fila.includes(el)));
       if (parado || !aberto) return;
-      parado = true; if (!document.body.classList.contains('marcando')) avisoParado();
+      parado = true; avisoParado();
       // Tenta sozinho depois de um tempo, cada vez esperando mais (30 s até 5 min).
       clearTimeout(retomada); retomada = setTimeout(continuar, Math.min(300, 30 * 2 ** tentativas++) * 1000);
     }).finally(() => { ativos--; andar(); });
@@ -447,7 +496,7 @@ async function traduzirLote(els, id) {
 let retomada, tentativas = 0;
 function avisoParado() { avisar(navigator.onLine ? 'O Google não respondeu. Vou tentar de novo daqui a pouco.' : 'Sem internet. O que já foi traduzido continua disponível.', continuar, 'Tentar agora'); }
 addEventListener('online', () => { if (parado) continuar(); });
-function continuar() { clearTimeout(retomada); parado = false; if (!document.body.classList.contains('marcando')) avisar(''); andar(); }
+function continuar() { clearTimeout(retomada); parado = false; avisar(''); andar(); }
 function observar() { document.querySelectorAll('#texto .bloco:not(.feito)').forEach(b => { olho.unobserve(b); if (!fila.includes(b)) olho.observe(b); }); }
 
 let relogio;
@@ -459,45 +508,132 @@ function avisar(msg, acao, rotulo = 'Tentar de novo') {
 }
 
 /* ---------- Estante ---------- */
-let capas = [];
+const CATEGORIAS = {
+  'Romance e ficção': ['M12 20s-8-4.800-8-10.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15.200 12 20 12 20z', /fiction|novel|romance|ficci|ficç|cuento|conto|fantas|thriller|mystery|misterio/],
+  'Espiritualidade': ['M9 10h6v10H9zM6.500 20h11M12 10V8M12 2c2.200 2.300 2 4.800 0 5-2-.2-2.200-2.700 0-5z', /relig|espirit|spirit|christ|crist|catol|cathol|santo|saint|oraci|oraç|prayer|dios|deus|\bgod\b|bibl|teolog|theolog|jes[uú]s/],
+  'Desenvolvimento pessoal': ['M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100L6.400 20l1.200-6.200L3 9.500l6.300-.8z', /self-?help|autoayuda|autoajuda|manifest|neville|motiva|h[aá]bit|success|mindset|personal growth|psicolog|psycholog/],
+  'Família': ['M4 11l8-7 8 7v9H4zM10 20v-6h4v6', /famil|patern|matern|padre|parent|father|mother|hijo|filho|child|niñ|matrim|marriage|educaci|educaç/],
+  'Biografia': ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6', /biogra|memoir|memorias|memórias/],
+  'História': ['M6 3h12M6 21h12M7.500 3c0 5 3 6.500 4.500 9 1.500-2.500 4.500-4 4.500-9M7.500 21c0-5 3-6.500 4.500-9 1.500 2.500 4.500 4 4.500 9', /histor|guerra|\bwar\b/],
+  'Negócios': ['M3 8h18v12H3zM9 8V4h6v4M3 13h18', /business|negoci|negóci|econom|financ|empres|marketing|dinero|dinheiro|money/],
+  'Estudo': ['M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0M22 9v6', /textbook|study|estudio|estudo|ciencia|ciência|science|filosof|philosoph|manual/]
+};
+const LIVRO = 'M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14';
+const SEM = 'Sem categoria';
+const desenho = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const iconeDe = c => desenho(CATEGORIAS[c]?.[0] || LIVRO);
+const simples = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const palpite = txt => Object.keys(CATEGORIAS).find(c => CATEGORIAS[c][1].test(txt.toLowerCase()));
+function criar(tag, classe, texto) { const e = document.createElement(tag); if (classe) e.className = classe; if (texto !== undefined) e.textContent = texto; return e; }
+const andamento = l => l.pct ? l.pct + '% lido' : 'Novo';
+
+let capas = [], filtro = null;
 async function estante() {
   const livros = (await db('livros', 'getAll')).sort((a, b) => b.lido - a.lido);
   capas.forEach(URL.revokeObjectURL); capas = [];
-  $('vazia').hidden = livros.length > 0;
-  $('livros').replaceChildren(...livros.map(l => {
-    const d = document.createElement('div'); d.className = 'livro';
-    const ler = document.createElement('button'); ler.className = 'ler'; ler.onclick = () => abrir(l.id);
-    const capa = document.createElement(l.capa ? 'img' : 'span'); capa.className = 'capa';
-    if (l.capa) { capas.push(capa.src = URL.createObjectURL(l.capa)); capa.alt = ''; } else { capa.textContent = l.titulo; capa.setAttribute('aria-hidden', 'true'); }
-    const t = document.createElement('b'); t.textContent = l.titulo;
-    const s = document.createElement('small'); s.textContent = [l.autor, l.pct ? l.pct + '% lido' : 'Novo'].filter(Boolean).join(' · ');
-    ler.append(capa, t, s);
-    const x = document.createElement('button'); x.className = 'apagar'; x.textContent = 'Remover'; x.setAttribute('aria-label', 'Remover ' + l.titulo);
-    x.onclick = async () => {
+  $('vazia').hidden = livros.length > 0; $('achados').hidden = !livros.length;
+  const grupos = new Map();
+  for (const l of livros) { const c = l.categoria || SEM; grupos.set(c, (grupos.get(c) || 0) + 1); }
+  const cats = [...grupos.keys()].sort((a, b) => (a === SEM) - (b === SEM) || a.localeCompare(b, 'pt-BR'));
+  if (filtro && !grupos.has(filtro)) filtro = null;
+  $('filtros').replaceChildren(...[null, ...cats].map(c => {
+    const b = criar('button', '', c || 'Todos');
+    b.setAttribute('aria-pressed', c === filtro); b.onclick = () => filtrar(c); return b;
+  }));
+  $('filtros').querySelector('[aria-pressed=true]')?.scrollIntoView({inline: 'center', block: 'nearest'});
+  const q = simples($('busca').value.trim()), lista = [];
+  if (q || filtro) {
+    const vistos = livros.filter(l => (!filtro || (l.categoria || SEM) === filtro) && simples(l.titulo + ' ' + l.autor).includes(q));
+    lista.push(criar('h2', 'rotulo', filtro || 'Resultados'));
+    const g = criar('div'); g.id = 'livros'; g.append(...vistos.map(cartaoLivro));
+    lista.push(vistos.length ? g : criar('p', '', 'Nenhum livro encontrado.'));
+  } else {
+    const l = livros.find(x => x.pct);
+    if (l) lista.push(criar('h2', 'rotulo', 'Continuar lendo'), linha(iconeDe(l.categoria), l.titulo, [l.autor, andamento(l)].filter(Boolean).join(' · '), '', () => abrir(l.id)));
+    lista.push(criar('h2', 'rotulo', 'Categorias'), ...cats.map(c => linha(iconeDe(c), c, '', grupos.get(c), () => filtrar(c))));
+  }
+  $('lista').replaceChildren(...lista);
+}
+function linha(icone, nome, detalhe, conta, acao) {
+  const b = criar('button', 'cartao'), n = criar('span', 'nome', nome);
+  b.innerHTML = icone; // só desenhos fixos do próprio app
+  if (detalhe) n.append(criar('small', '', detalhe));
+  b.append(n); if (conta) b.append(criar('span', 'conta', conta));
+  b.onclick = acao; return b;
+}
+function cartaoLivro(l) {
+  const d = criar('div', 'livro'), ler = criar('button', 'ler'), capa = criar(l.capa ? 'img' : 'span', 'capa');
+  ler.onclick = () => abrir(l.id);
+  if (l.capa) { capas.push(capa.src = URL.createObjectURL(l.capa)); capa.alt = ''; } else { capa.textContent = l.titulo; capa.setAttribute('aria-hidden', 'true'); }
+  ler.append(capa, criar('b', '', l.titulo), criar('small', '', [l.autor, andamento(l)].filter(Boolean).join(' · ')));
+  const x = criar('button', 'mais', 'Opções'); x.setAttribute('aria-label', 'Opções de ' + l.titulo);
+  x.onclick = () => {
+    $('hLivro').textContent = l.titulo;
+    $('mudarCategoria').onclick = async () => { $('dLivro').close(); await escolherCategoria(l.id); estante(); };
+    $('remover').onclick = async () => {
       if (!confirm(`Remover "${l.titulo}" e as traduções dele deste aparelho?`)) return;
+      $('dLivro').close();
       await db('livros', 'delete', l.id); await db('arquivos', 'delete', l.id);
       await db('traducoes', 'delete', IDBKeyRange.bound(l.id + '|', l.id + '|\uffff'));
       estante();
     };
-    d.append(ler, x); return d;
+    $('dLivro').showModal();
+  };
+  d.append(ler, x); return d;
+}
+// O botão Voltar do celular sai da categoria ou do livro, em vez de fechar o app.
+function filtrar(c) {
+  if (c === filtro) return;
+  if (!c) { history.back(); return; }
+  if (!filtro) history.pushState({tela: 'categoria'}, '');
+  filtro = c; scrollTo(0, 0); estante();
+}
+addEventListener('popstate', () => {
+  if (aberto) sair();
+  else if (filtro) { filtro = null; estante(); }
+});
+$('busca').oninput = estante;
+
+// Abre a escolha de categoria e termina quando a janela fecha.
+async function escolherCategoria(id) {
+  const l = await db('livros', 'get', id);
+  const atual = l.categoria || palpite([l.assunto, l.titulo].join(' '));
+  $('qualLivro').textContent = l.titulo; $('nomeCategoria').value = '';
+  const salvar = async c => { l.categoria = c; await db('livros', 'put', l); $('dCategoria').close(); };
+  $('opcoes').replaceChildren(...[...Object.keys(CATEGORIAS), ...ajustes.categorias].map(c => {
+    const b = criar('button'); b.innerHTML = iconeDe(c); b.append(c);
+    b.setAttribute('aria-pressed', c === atual); b.onclick = () => salvar(c); return b;
   }));
+  $('novaCategoria').onsubmit = e => {
+    e.preventDefault();
+    const n = $('nomeCategoria').value.trim().replace(/\s+/g, ' '); if (!n) return;
+    const igual = [...Object.keys(CATEGORIAS), ...ajustes.categorias].find(c => simples(c) === simples(n));
+    if (!igual) { ajustes.categorias.push(n); aplicar(); }
+    salvar(igual || n);
+  };
+  $('dCategoria').showModal();
+  $('opcoes').querySelector('[aria-pressed=true]')?.focus();
+  await new Promise(ok => $('dCategoria').addEventListener('close', ok, {once: true}));
 }
 async function adicionar(arquivos) {
+  const novos = [];
   for (const f of arquivos) {
     try {
       avisar('Abrindo ' + f.name + '…');
       const e = await lerEpub(await f.arrayBuffer());
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       await db('arquivos', 'put', f.slice(), id);
-      await db('livros', 'put', {id, titulo: e.titulo || f.name.replace(/\.epub$/i, ''), autor: e.autor, capa: e.capa, lido: Date.now(), cap: 0, bloco: 0, pct: 0});
-      avisar('');
+      await db('livros', 'put', {id, titulo: e.titulo || f.name.replace(/\.epub$/i, ''), autor: e.autor, capa: e.capa, assunto: e.assunto, lido: Date.now(), cap: 0, bloco: 0, pct: 0});
+      novos.push(id); avisar('');
     } catch (e) {
       console.error(e);
       avisar(e.name === 'QuotaExceededError' ? 'Não há espaço para guardar este livro.' : /EPUB|DRM/.test(e.message) ? e.message : `Não consegui abrir "${f.name}". O arquivo pode estar danificado.`);
     }
   }
   navigator.storage?.persist?.();
-  estante();
+  await estante();
+  for (const id of novos) await escolherCategoria(id);
+  if (novos.length) estante();
 }
 $('arquivo').onchange = async e => { await adicionar([...e.target.files]); e.target.value = ''; };
 addEventListener('dragover', e => e.preventDefault());
@@ -510,13 +646,20 @@ let fixo = null;
 function alinhar() { if (fixo?.isConnected) scrollBy(0, fixo.getBoundingClientRect().top - 72); }
 for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => fixo = null, {passive: true, capture: true});
 $('texto').addEventListener('load', alinhar, true);
+let abrindo = false;
 async function abrir(id) {
+  if (abrindo || aberto) return; // ignora toque duplo
+  abrindo = true;
   try {
     livro = await db('livros', 'get', id);
     aberto = await lerEpub(await (await db('arquivos', 'get', id)).arrayBuffer());
     aberto.id = id;
   } catch (e) { console.error(e); return avisar('Não consegui abrir este livro.'); }
+  finally { abrindo = false; }
   livro.lido = Date.now();
+  if (livro.marca) { livro.marcas = [livro.marca]; delete livro.marca; } // marcador da versão anterior
+  livro.marcas ||= [];
+  history.pushState({tela: 'livro'}, '');
   $('titulo').textContent = livro.titulo;
   $('estante').hidden = true; $('leitor').hidden = false;
   $('sumario').replaceChildren(...aberto.sumario.map(([nome, arq, anc, nivel]) => {
@@ -568,17 +711,14 @@ addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(pos
 addEventListener('visibilitychange', () => { if (document.hidden) posicao(); });
 $('ant').onclick = () => ir(livro.cap - 1);
 $('prox').onclick = () => ir(livro.cap + 1);
-$('voltar').onclick = async () => {
-  clearTimeout(espera); await posicao(); turno++; carregando = false; marcando(false);
+$('voltar').onclick = () => history.back();
+async function sair() {
+  clearTimeout(espera); await posicao(); turno++; carregando = false;
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
   fila = []; olho.disconnect(); if (parado) continuar();
   aberto = null; $('texto').replaceChildren(); $('leitor').hidden = true; $('estante').hidden = false; scrollTo(0, 0); estante();
-};
+}
 $('texto').onclick = e => {
-  if (document.body.classList.contains('marcando')) {
-    e.preventDefault();
-    const b = e.target.closest('.bloco'); if (b) marcarBloco(b);
-    return;
-  }
   const a = e.target.closest('a[data-ir]'); if (!a) return;
   e.preventDefault();
   const [arq, anc] = JSON.parse(a.dataset.ir); ir(aberto.caps.indexOf(arq), anc);
@@ -607,44 +747,54 @@ $('abreSumario').onclick = async () => {
   } catch { if (aberto) aberto.sumarioPt = false; }
 };
 
-/* ---------- Marcador ---------- */
+/* ---------- Marcadores ---------- */
+const FITA = desenho('M6 3h12v18l-6-5-6 5z'), LIXO = desenho('M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15');
+const cortar = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '').replace(/[\s,;:.]+$/, '') + '…';
 function mostrarMarca() {
-  const m = livro.marca;
-  $('abreMarca').classList.toggle('tem', !!m);
-  document.querySelectorAll('#texto .marcado').forEach(b => b.classList.remove('marcado'));
-  if (m && m.cap === livro.cap) document.querySelectorAll('#texto .bloco')[m.bloco]?.classList.add('marcado');
+  $('abreMarca').classList.toggle('tem', livro.marcas.length > 0);
+  const blocos = document.querySelectorAll('#texto .bloco');
+  blocos.forEach(b => b.classList.remove('marcado'));
+  livro.marcas.forEach(m => { if (m.cap === livro.cap) blocos[m.bloco]?.classList.add('marcado'); });
 }
-$('abreMarca').onclick = () => {
-  const m = livro.marca;
-  $('semMarca').hidden = !!m; $('comMarca').hidden = $('irMarca').hidden = $('tirarMarca').hidden = !m;
-  $('marcar').textContent = m ? 'Mudar de lugar' : 'Marcar onde parei';
-  $('marcar').classList.toggle('forte', !m);
-  if (m) {
-    $('trecho').textContent = m.trecho;
-    $('ondeMarca').textContent = `${m.pct}% do livro · ${new Date(m.quando).toLocaleDateString('pt-BR', {day: 'numeric', month: 'long'})}`;
-  }
-  $('dMarca').showModal();
-};
-function marcando(sim) {
-  document.body.classList.toggle('marcando', sim);
-  document.querySelectorAll('#texto .bloco').forEach(b => sim ? b.tabIndex = 0 : b.removeAttribute('tabindex'));
-  if (sim) avisar('Toque no parágrafo em que você parou.', () => marcando(false), 'Cancelar'); else if (parado) avisoParado(); else avisar('');
+// O ponto é o primeiro parágrafo que começa na tela; se nenhum começa na metade de cima, o que está sendo lido.
+function paragrafoAtual() {
+  const bs = [...document.querySelectorAll('#texto .bloco')], topo = $('barra').offsetHeight - 2;
+  let i = bs.findIndex(b => b.getBoundingClientRect().top >= topo);
+  if (i < 0 || bs[i].getBoundingClientRect().top > innerHeight / 2) i = bs.findLastIndex(b => b.getBoundingClientRect().top < topo);
+  return Math.max(0, i);
 }
-async function marcarBloco(b) {
+async function salvarMarca() {
   await posicao();
-  const texto = (b.querySelector('.t') || b.querySelector('.o')).textContent.trim();
-  livro.marca = {cap: livro.cap, bloco: [...document.querySelectorAll('#texto .bloco')].indexOf(b), trecho: texto.length > 120 ? texto.slice(0, 120).trimEnd() + '…' : texto, pct: livro.pct, quando: Date.now()};
-  await db('livros', 'put', livro);
-  marcando(false); mostrarMarca(); avisar('Marcador colocado.');
+  const i = paragrafoAtual(), b = document.querySelectorAll('#texto .bloco')[i];
+  if (!b) return false;
+  if (!livro.marcas.some(m => m.cap === livro.cap && m.bloco === i)) {
+    const ler = x => x ? (x.querySelector('.t') || x.querySelector('.o')).textContent.trim().replace(/\s+/g, ' ') : '';
+    const texto = ler(b), segue = texto.length <= 38 ? ler(document.querySelectorAll('#texto .bloco')[i + 1]) : ''; // título curto: mostra também o que vem depois
+    livro.marcas.push({cap: livro.cap, bloco: i, trecho: cortar(texto, 200), segue: cortar(segue, 200), pct: livro.pct, quando: Date.now()});
+    await db('livros', 'put', livro);
+  }
+  mostrarMarca(); return true;
 }
-$('marcar').onclick = () => { $('dMarca').close(); marcando(true); };
-$('irMarca').onclick = () => { $('dMarca').close(); ir(livro.marca.cap, '', livro.marca.bloco); };
-$('tirarMarca').onclick = async () => { delete livro.marca; await db('livros', 'put', livro); mostrarMarca(); $('dMarca').close(); avisar('Marcador removido.'); };
-addEventListener('keydown', e => {
-  if (!document.body.classList.contains('marcando')) return;
-  if (e.key === 'Escape') marcando(false);
-  else if (e.key === 'Enter' && e.target.classList?.contains('bloco')) marcarBloco(e.target);
-});
+function listarMarcas() {
+  const ms = [...livro.marcas].sort((a, b) => b.quando - a.quando);
+  $('marcas').replaceChildren(...ms.map(m => {
+    const d = criar('div', 'marca'), vai = criar('button', 'vai'), x = criar('button', 'icone');
+    vai.innerHTML = FITA; x.innerHTML = LIXO;
+    const t = criar('span'); t.append(criar('b', '', cortar(m.trecho, 38)), criar('small', '', cortar(m.segue || m.trecho, 90)));
+    vai.append(t);
+    vai.onclick = () => { $('dMarca').close(); ir(m.cap, '', m.bloco); };
+    x.setAttribute('aria-label', 'Apagar marcador: ' + cortar(m.trecho, 38));
+    x.onclick = async () => {
+      livro.marcas = livro.marcas.filter(o => o !== m); await db('livros', 'put', livro); mostrarMarca();
+      const volta = criar('button', '', 'Desfazer');
+      volta.onclick = async () => { livro.marcas.push(m); await db('livros', 'put', livro); mostrarMarca(); listarMarcas(); };
+      d.replaceChildren(criar('span', 'foi', 'Marcador apagado'), volta); volta.focus();
+    };
+    d.append(vai, x); return d;
+  }));
+}
+$('abreMarca').onclick = () => { listarMarcas(); $('dMarca').showModal(); };
+$('salvarMarca').onclick = async () => { await salvarMarca(); listarMarcas(); };
 
 /* ---------- Timer ---------- */
 // timer: {fim} enquanto conta, {resta} quando pausado. O horário do fim fica salvo, então sobrevive a fechar o app.
@@ -681,7 +831,7 @@ function bater() {
   const b = $('abreTimer');
   if (timer && falta() <= 0) {
     mudarTimer(null); tocar(); navigator.vibrate?.([300, 150, 300, 150, 300]);
-    marcando(false); document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
     telaTimer('tFim'); $('fimMarcar').hidden = !aberto; $('dTimer').showModal();
     return;
   }
@@ -715,11 +865,11 @@ $('tEditar').onsubmit = e => { e.preventDefault(); ajustes.tempos = [...$('tEdit
 $('pausar').onclick = () => { prepararSom(); mudarTimer(timer.fim ? {resta: falta()} : {fim: Date.now() + timer.resta}); };
 $('encerrar').onclick = () => { mudarTimer(null); $('dTimer').close(); };
 $('mais5').onclick = () => comecar(5);
-$('fimMarcar').onclick = () => { $('dTimer').close(); marcando(true); };
+$('fimMarcar').onclick = async () => { $('dTimer').close(); if (await salvarMarca()) avisar('Marcador salvo.'); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (timer) bater(); telaAcesa(); } });
 
 /* ---------- Ajustes ---------- */
-const ajustes = {modo: 'pt', tema: 'claro', fonte: 19, tempos: [5, 10, 15, 20, 30], versao: 2};
+const ajustes = {modo: 'pt', tema: 'claro', fonte: 19, tempos: [5, 10, 15, 20, 30], letra: 'serifa', categorias: [], versao: 2};
 try {
   const g = JSON.parse(localStorage.getItem('ajustes') || '{}');
   if (g.versao !== 2) delete g.tema; // as cores mudaram: todo mundo começa no creme
@@ -727,6 +877,7 @@ try {
 } catch {}
 function aplicar() {
   document.documentElement.dataset.tema = ajustes.tema;
+  document.documentElement.dataset.letra = $('letra').value = ajustes.letra;
   document.documentElement.style.setProperty('--fonte', ajustes.fonte + 'px');
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--fundo').trim();
   $('texto').className = 'modo-' + ajustes.modo;
@@ -741,6 +892,7 @@ function mudar(campo, valor) {
   observar();
 }
 $('modo').onchange = e => mudar('modo', e.target.value);
+$('letra').onchange = e => mudar('letra', e.target.value);
 $('tema').onchange = e => mudar('tema', e.target.value);
 $('menor').onclick = () => mudar('fonte', Math.max(14, ajustes.fonte - 1));
 $('maior').onclick = () => mudar('fonte', Math.min(32, ajustes.fonte + 1));
